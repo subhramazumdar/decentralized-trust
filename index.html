@@ -563,7 +563,7 @@ The little chain on the slide is the whole talk in one picture: a decentralized 
 
 Ronin was the sidechain behind the game Axie Infinity. Its bridge to Ethereum was guarded by nine validators; any five signatures could approve a withdrawal. On paper that tolerates four compromised validators — a classic threshold design.
 
-In practice four of the nine keys belonged to one company, Sky Mavis. And in November 2021, during a traffic spike, the Axie DAO validator had allowlisted Sky Mavis to sign on its behalf. The arrangement ended in December, but the permission was never revoked. So compromising one organisation gave the attacker five signatures.
+In practice four of the nine keys belonged to one company, Sky Mavis. And in November 2021, during a traffic spike, the Axie DAO validator had allowlisted Sky Mavis to sign on its behalf. The arrangement ended in December, but the permission was never revoked. So compromising one organization gave the attacker five signatures.
 
 On 23 March 2022 the attacker (attributed to North Korea’s Lazarus Group) signed two withdrawals: 173,600 ETH and 25.5M USDC, about $625M. Nobody noticed for six days, until a user could not withdraw 5,000 ETH.
 
@@ -615,7 +615,7 @@ Transition: first, why those assumptions are so hard to keep (the trilemma); the
 <div class="src"><p class="sk">SOURCES</p><p>Buterin, “Why sharding is great: demystifying the technical properties”, 2021 · Sky Mavis post-mortem (Apr 2022)</p></div>
 <aside>4:15–6:00. Bridge: so why do those assumptions break so often? Because keeping them is expensive, and that is the trilemma.
 
-The scalability trilemma, popularised by Vitalik Buterin. A blockchain wants three things. Scalability: it processes more transactions than one ordinary laptop could check. Decentralization: it doesn’t depend on a small group of big players you have to trust. Security: it survives a large share of participants attacking it. With simple designs you get two of the three. (You’ll also hear it as security, scalability and centralization: centralization is the price you pay when you drop the top corner.)
+The scalability trilemma, popularized by Vitalik Buterin. A blockchain wants three things. Scalability: it processes more transactions than one ordinary laptop could check. Decentralization: it doesn’t depend on a small group of big players you have to trust. Security: it survives a large share of participants attacking it. With simple designs you get two of the three. (You’ll also hear it as security, scalability and centralization: centralization is the price you pay when you drop the top corner.)
 
 Click through the three edges.
 Left: traditional chains such as Bitcoin and Ethereum. Every node re-checks every transaction, so they are decentralized and secure, but slow, and fees spike when they’re busy.
@@ -650,7 +650,7 @@ For the curious: the trilemma is a rule of thumb, not a theorem. Sharding, rollu
 
 Introduce the running example. FestPass is made up, but it’s exactly the kind of project students build at hackathons: a dApp that sells tickets for the college fest. Each ticket is a token; payments and resales go through a smart contract; and every sale is confirmed by validators — strangers on the internet you’ve never met.
 
-Then the three nightmares, each of which we’ll meet properly later: someone sells the same ticket twice — a double spend, which needs the chain itself to be reorganised so that a block holding a payment is replaced (part 3); real fans can’t buy because someone blocks or floods their transactions (censorship and spam, parts 3 and 5); and one stolen key drains all the ticket money — the Ronin mistake (parts 3 and 4). Be precise: a stolen key is theft; it can’t undo a confirmed payment. In part 3 we’ll see all seven ways FestPass can be attacked on one slide.
+Then the three nightmares, each of which we’ll meet properly later: someone sells the same ticket twice — a double spend, which needs the chain itself to be reorganized so that a block holding a payment is replaced (part 3); real fans can’t buy because someone blocks or floods their transactions (censorship and spam, parts 3 and 5); and one stolen key drains all the ticket money — the Ronin mistake (parts 3 and 4). Be precise: a stolen key is theft; it can’t undo a confirmed payment. In part 3 we’ll see all seven ways FestPass can be attacked on one slide.
 
 Make one point clearly: we are not auditing FestPass’s own code today. Assume it is perfect. FestPass is still only as safe as the decentralized system it runs on — the network, the validators, the keys. Everything for the rest of the hour answers one question: how do we keep that system honest when some of the strangers running it are faulty, and most are simply self-interested? (Feel free to rename FestPass after your own fest.)</aside>
 </section>
@@ -716,7 +716,7 @@ Today’s question, for every slide that follows: what if some of these particip
 <div class="row" style="gap:24px; margin-top:16px; align-items:stretch">
 <div class="card rise" style="--i:0; padding:24px 28px; gap:10px"><p class="tag bl">A · ALTRUISTIC</p><p class="t" style="font-size:32px">Follows the rules, always</p><p>Even when cheating would pay. A volunteer running a node for the community.</p><p class="sm" style="color:#5B6472">Lovely, but rare: don’t build on them.</p></div>
 <div class="card rise" style="--i:1; padding:24px 28px; gap:10px; border:3px solid #101826"><p class="tag" style="color:#101826">R · RATIONAL</p><p class="t" style="font-size:32px">Follows the rules while they pay best</p><p>Weighs every move by its payoff. Staking companies, mining pools, trading bots.</p><p class="sm" style="color:#5B6472">Design for them: make honesty the best move.</p></div>
-<div class="card rise" style="--i:2; padding:24px 28px; gap:10px"><p class="tag">B · BYZANTINE</p><p class="t" style="font-size:32px">Does anything, even at a loss</p><p>Lies, crashes, attacks. A hacker, a rival fest, a buggy or hijacked node.</p><p class="sm" style="color:#5B6472">Limit them: survive up to a third.</p></div>
+<div class="card rise" style="--i:2; padding:24px 28px; gap:10px"><p class="tag">B · BYZANTINE</p><p class="t" style="font-size:32px">Does anything, even at a loss</p><p>Lies, crashes, attacks. A hacker, a rival fest, a buggy or hijacked node.</p><p class="sm" style="color:#5B6472">Limit them: survive fewer than a third.</p></div>
 </div>
 <p class="hb" style="margin-top:16px">Classic distributed systems assume honest vs Byzantine. Blockchains run on rational players: the BAR model.</p>
 <div class="ask" style="margin-top:12px"><x-icon name="Chat"></x-icon><p>Someone offers you 10× your reward to delay one block. Which one are you?</p></div>
@@ -852,7 +852,7 @@ Follow-up question: does adding digital signatures change the answer? (Yes — w
 <p class="axis" style="left:0px; top:0px; width:1664px; color:#F7F6F2">BFT and proof of stake — share of stake held by attackers</p>
 <div class="zone safe fadein" style="--i:0; left:0px; top:48px; width:555px; background:#2160C4"><p>Under ⅓: safe and live</p></div>
 <div class="zone fadein" style="--i:1; left:555px; top:48px; width:554px; background:#F59A45"><p>⅓ to ⅔: can stall or fork finality</p></div>
-<div class="zone fadein" style="--i:2; left:1109px; top:48px; width:555px; background:#D0620F"><p>Over ⅔: can finalise anything</p></div>
+<div class="zone fadein" style="--i:2; left:1109px; top:48px; width:555px; background:#D0620F"><p>Over ⅔: can finalize anything</p></div>
 <p class="axis" style="left:0px; top:144px; width:80px; color:#C5CEDB">0%</p>
 <p class="axis" style="left:515px; top:144px; width:80px; text-align:center; color:#C5CEDB">⅓</p>
 <p class="axis" style="left:1069px; top:144px; width:80px; text-align:center; color:#C5CEDB">⅔</p>
@@ -874,7 +874,7 @@ Follow-up question: does adding digital signatures change the answer? (Yes — w
 
 Every consensus protocol is secure only below a threshold of bad participants. This picture is the one to remember.
 
-Top bar — BFT protocols (PBFT, Tendermint, HotStuff) and proof-of-stake finality. Under a third Byzantine: safe and live — that is the n ≥ 3f + 1 from the game. From a third: the bad validators can refuse to vote and stop finality (liveness). They can finalise a conflicting block only by signing both sides of a split, which hands everyone the proof to slash them. Over two-thirds: they can finalise anything on their own.
+Top bar — BFT protocols (PBFT, Tendermint, HotStuff) and proof-of-stake finality. Under a third Byzantine: safe and live — that is the n ≥ 3f + 1 from the game. Above a third: the bad validators can refuse to vote and stop finality (liveness). They can finalize a conflicting block only by signing both sides of a split, which hands everyone the proof to slash them. Over two-thirds: they can finalize anything on their own.
 
 Bottom bar — Nakamoto proof of work (Bitcoin). The famous line is 50%: above it, an attacker can out-mine everyone and rewrite recent history. But with rational miners the line moves down: Eyal & Sirer (2014) showed selfish mining pays from about a third of the mining power if the attacker loses every tie, about a quarter if it wins half of them, and less still if it is very well connected. Counting MEV and fees pushes it lower again (Bahrani, Neuder & Weinberg, AFT 2025).
 
@@ -893,7 +893,7 @@ Ask the question on the slide. Answer: each pool alone may sit in the orange zon
 <div class="fxrow">
 <div class="fx"><p class="fxv">Gain</p><p class="fxl">bribe, front-running, stolen tickets</p></div>
 <p class="fxo">&gt;</p>
-<div class="fx bl"><p class="fxv">P(caught)</p><p class="fxl">cryptography raises this</p></div>
+<div class="fx bl"><p class="fxv">Pr[caught]</p><p class="fxl">cryptography raises this</p></div>
 <p class="fxo">×</p>
 <p class="fxo fxb">(</p>
 <div class="fx or"><p class="fxv">Penalty</p><p class="fxl">economics raises this</p></div>
@@ -902,8 +902,8 @@ Ask the question on the slide. Answer: each pool alone may sit in the orange zon
 <p class="fxo fxb">)</p>
 </div>
 <div class="row" style="gap:24px; margin-top:18px; align-items:stretch">
-<div class="card fragment" style="padding:16px 26px; gap:6px; border:3px solid #79AEFF"><p class="tag bl">JOIN A ⅓ CARTEL TO SIGN TWO BLOCKS FOR 3 ETH?</p><p style="color:#F7F6F2">Two signatures prove it, so P(caught) = 1. Slashed alongside ⅓ of all stake, you lose all 32 ETH.</p><p class="mth">3 &lt; 1 × (32 + future rewards)<span class="vd bl">→ stay honest</span></p></div>
-<div class="card fragment" style="padding:16px 26px; gap:6px; border:3px solid #F59A45"><p class="tag">SKIP A FESTPASS PURCHASE FOR 3 ETH?</p><p style="color:#F7F6F2">Was the block just full? Nobody can prove it, so P(caught) ≈ 0.</p><p class="mth">3 &gt; 0 × (penalty + future rewards) = 0<span class="vd">→ cheat</span></p></div>
+<div class="card fragment" style="padding:16px 26px; gap:6px; border:3px solid #79AEFF"><p class="tag bl">JOIN A ⅓ CARTEL TO SIGN TWO BLOCKS FOR 3 ETH?</p><p style="color:#F7F6F2">Two signatures prove it, so Pr[caught] = 1. Slashed alongside ⅓ of all stake, you lose all 32 ETH.</p><p class="mth">3 &lt; 1 × (32 + future rewards)<span class="vd bl">→ stay honest</span></p></div>
+<div class="card fragment" style="padding:16px 26px; gap:6px; border:3px solid #F59A45"><p class="tag">SKIP A FESTPASS PURCHASE FOR 3 ETH?</p><p style="color:#F7F6F2">Was the block just full? Nobody can prove it, so Pr[caught] ≈ 0.</p><p class="mth">3 &gt; 0 × (penalty + future rewards)<span class="vd">→ cheat</span></p></div>
 </div>
 <div class="life"><p class="ll">IN REAL LIFE</p><p class="lx">Jumping a red light pays only if the time saved beats the chance of a camera × (the fine + your licence).</p></div>
 <div class="src"><p class="sk">SOURCES</p><p>Ethereum consensus specs, Electra slashing rules (EIP-7251)</p></div>
@@ -913,7 +913,7 @@ Four words of game theory are enough for today. Players are the validators, pool
 
 The formula is the whole talk on one line. A rational player cheats only if the gain beats what they expect to lose: the chance of being caught times everything they lose when caught: the penalty plus the future rewards they give up. The brackets matter — an honest-looking cheater who is never caught keeps earning. Read the colours: cryptography raises the chance of being caught — signatures turn cheating into evidence. Economics raises the penalty (a deposit that can be slashed) and the future rewards (honest validators are paid every epoch, about every 6.4 minutes).
 
-Click for the two examples. Joining a cartel of a third of the stake to sign two conflicting blocks for a 3 ETH bribe: two signatures are proof, so P(caught) is 1, and because a third of all stake is slashed together, the correlation penalty takes the whole 32 ETH. Plug it in: 3 is less than 1 × (32 + future rewards) — stay honest. (Careful with the numbers: since the Electra upgrade, a validator slashed on its own loses only 1/4096 of its balance up front; it is thrown out straight away, and its deposit is held for about 36 days, losing a little each day. The penalty is designed to be harsh only when many cheat together — that is the next slide’s point about groups.) Quietly leaving out a FestPass purchase for the same bribe: an honest validator with a full block looks identical, so P(caught) is about zero. Plug it in: 3 is more than 0 × (penalty + future rewards), which is 0 — a rational validator takes it. Point out that the comparison is always gain against P(caught) times the bracket, never against P(caught) alone. That single contrast explains why censorship is so much harder to stop than double-signing.</aside>
+Click for the two examples. Joining a cartel of a third of the stake to sign two conflicting blocks for a 3 ETH bribe: two signatures are proof, so Pr[caught] is 1, and because a third of all stake is slashed together, the correlation penalty takes the whole 32 ETH. Plug it in: 3 is less than 1 × (32 + future rewards) — stay honest. (Careful with the numbers: since the Electra upgrade, a validator slashed on its own loses only 1/4096 of its balance up front; it is thrown out straight away, and its deposit is held for about 36 days, losing a little each day. The penalty is designed to be harsh only when many cheat together — that is the next slide’s point about groups.) Quietly leaving out a FestPass purchase for the same bribe: an honest validator with a full block looks identical, so Pr[caught] is about zero. Plug it in: 3 is more than 0 × (penalty + future rewards), which is 0 — a rational validator takes it. Point out that the comparison is always gain against Pr[caught] times the bracket, never against Pr[caught] alone. That single contrast explains why censorship is so much harder to stop than double-signing.</aside>
 </section>
 <section id="coalitions">
 <div class="story"><p class="sl">FESTPASS</p><p class="sx">Your validators act in groups, over years, with outsiders paying them.</p></div>
@@ -923,7 +923,7 @@ Click for the two examples. Joining a cartel of a third of the stake to sign two
 <circle cx="30" cy="32" r="16" fill="#ECE9E1" stroke="#9AA5B5" stroke-width="4"/>
 <rect x="110" y="4" width="180" height="56" rx="28" fill="none" stroke="#D0620F" stroke-width="3" stroke-dasharray="8 6"/>
 <circle cx="146" cy="32" r="14" fill="#F59A45" stroke="#D0620F" stroke-width="3"/><circle cx="182" cy="32" r="14" fill="#F59A45" stroke="#D0620F" stroke-width="3"/><circle cx="218" cy="32" r="14" fill="#F59A45" stroke="#D0620F" stroke-width="3"/><circle cx="254" cy="32" r="14" fill="#F59A45" stroke="#D0620F" stroke-width="3"/>
-</svg><p class="tag">1 · GROUPS</p><p class="t" style="font-size:32px">A cartel can gain where no single member would</p><p>Nash only checks one player at a time. <b>k-resilient:</b> no group of up to k gains by deviating together.</p><p class="sm" style="color:#5B6472">Example: two block-building firms made 85% of Ethereum’s blocks (2024).</p></div>
+</svg><p class="tag">1 · GROUPS</p><p class="t" style="font-size:32px">A cartel can gain where no single member would</p><p>Nash only checks one player at a time. <b>k-resilient:</b> no group of up to k gains by deviating together.</p><p class="sm" style="color:#5B6472">Example: two block-building firms made over 85% of Ethereum’s blocks (2024).</p></div>
 <div class="card rise" style="--i:1; padding:28px 30px; gap:12px"><svg aria-label="A validator plays round after round, until the day it exits" width="300" height="64" viewBox="0 0 300 64" style="flex:none">
 <line x1="10" y1="32" x2="222" y2="32" stroke="#2160C4" stroke-width="4"/><line x1="14" y1="22" x2="14" y2="42" stroke="#2160C4" stroke-width="4" stroke-linecap="round"/><line x1="38" y1="22" x2="38" y2="42" stroke="#2160C4" stroke-width="4" stroke-linecap="round"/><line x1="62" y1="22" x2="62" y2="42" stroke="#2160C4" stroke-width="4" stroke-linecap="round"/><line x1="86" y1="22" x2="86" y2="42" stroke="#2160C4" stroke-width="4" stroke-linecap="round"/><line x1="110" y1="22" x2="110" y2="42" stroke="#2160C4" stroke-width="4" stroke-linecap="round"/><line x1="134" y1="22" x2="134" y2="42" stroke="#2160C4" stroke-width="4" stroke-linecap="round"/><line x1="158" y1="22" x2="158" y2="42" stroke="#2160C4" stroke-width="4" stroke-linecap="round"/><line x1="182" y1="22" x2="182" y2="42" stroke="#2160C4" stroke-width="4" stroke-linecap="round"/>
 <line x1="226" y1="8" x2="226" y2="56" stroke="#D0620F" stroke-width="6" stroke-linecap="round"/>
@@ -971,7 +971,7 @@ Close: rational isn’t evil — it’s predictable. If we can predict players, 
 
 Assume FestPass’s own smart contract is perfect. Every row here comes from the system underneath. Read the BREAKS column first: safety means two conflicting histories, so money or tickets move twice; liveness means the chain stops for some users or for everyone; fairness means the order is rigged; custody means someone else ends up holding the keys.
 
-Row 1 is the one people get wrong, so slow down. How do you sell the same ticket twice? Your payment sits in block 101. The attacker builds a competing chain, in private or with rented or bribed power, in which block 101 holds a different transaction: the same coins sent back to themselves, or the same ticket sold to someone else. When that chain becomes heavier, every honest node switches to it. Block 101 is orphaned, your payment no longer exists on the chain everyone follows, and the attacker keeps both the ticket and the money. That’s a double spend. It needs a reorganisation, not a stolen key. In proof of work that’s a 51% attack or selfish mining; in proof of stake it’s a short reorg, a long-range rewrite, or (row 2) bribing a third of the stake to finalise a conflicting chain.
+Row 1 is the one people get wrong, so slow down. How do you sell the same ticket twice? Your payment sits in block 101. The attacker builds a competing chain, in private or with rented or bribed power, in which block 101 holds a different transaction: the same coins sent back to themselves, or the same ticket sold to someone else. When that chain becomes heavier, every honest node switches to it. Block 101 is orphaned, your payment no longer exists on the chain everyone follows, and the attacker keeps both the ticket and the money. That’s a double spend. It needs a reorganization, not a stolen key. In proof of work that’s a 51% attack or selfish mining; in proof of stake it’s a short reorg, a long-range rewrite, or (row 2) bribing a third of the stake to finalize a conflicting chain.
 
 Row 3: an eclipse attack doesn’t rewrite the real chain at all; it shows one victim a fake one, so the victim accepts a sale the rest of the world never saw.
 Row 4: front-running doesn’t break consensus; whoever orders the block puts their own purchase first and resells at a markup.
@@ -1067,14 +1067,14 @@ Ask: why does an exchange run many nodes in different networks? (So no single no
 <x-connector x1="870" y1="280" x2="920" y2="280" head="none" style="color:#101826; border-width:3px"></x-connector>
 <x-connector x1="1100" y1="280" x2="1150" y2="280" head="none" style="color:#101826; border-width:3px"></x-connector>
 <p class="dlabel or" style="left:1150px; top:62px; width:320px">Orphaned: the payment disappears</p>
-<p class="dlabel" style="left:1370px; top:246px; width:290px; color:#101826; font-weight:600">Longer, so every node switches to it</p>
+<p class="dlabel" style="left:1370px; top:246px; width:290px; color:#101826; font-weight:600">More work, so every node switches to it</p>
 <p class="dlabel" style="left:0px; top:338px; width:900px">Attacker’s secret fork, mined in private from #101</p>
 </div>
 <div class="row" style="margin-top:32px; gap:32px">
 <div class="card" style="padding:28px; gap:8px"><p class="tag">1 · PAY</p><p>Payment lands in block #102.</p></div>
 <div class="card" style="padding:28px; gap:8px"><p class="tag">2 · FORK</p><p>Same coins go back to self.</p></div>
 <div class="card" style="padding:28px; gap:8px"><p class="tag">3 · OUT-MINE</p><p>Fork grows faster with &gt;50% power.</p></div>
-<div class="card" style="padding:28px; gap:8px"><p class="tag">4 · PUBLISH</p><p>Longest chain wins; payment vanishes.</p></div>
+<div class="card" style="padding:28px; gap:8px"><p class="tag">4 · PUBLISH</p><p>Most-work chain wins; payment vanishes.</p></div>
 </div>
 <div class="life"><p class="ll">IN REAL LIFE</p><p class="lx">Rewriting the class register when you control most of its copies.</p></div>
 <aside>21:00–22:15. Bridge: with enough power, a Byzantine attacker can undo a payment — like selling the same ticket twice.
@@ -1088,7 +1088,7 @@ The most famous attack, and the one most people mean by “hacking a blockchain�
 
 Important limits: a majority attacker cannot steal coins from your address — they cannot forge your signature. They can reverse their own recent payments and censor transactions.
 
-Real world: Bitcoin has never suffered this; renting that much mining power is not realistic. Small proof-of-work chains have — Ethereum Classic was 51%-attacked several times in 2019–2020, with reorganisations thousands of blocks deep. And in August–September 2025 the Qubic mining pool claimed a majority of Monero’s mining power — analysts later put it nearer 28–35% — and caused 6-block and then 18-block reorganisations by withholding blocks: that is selfish mining, two slides on.</aside>
+Real world: Bitcoin has never suffered this; renting that much mining power is not realistic. Small proof-of-work chains have — Ethereum Classic was 51%-attacked several times in 2019–2020, with reorganizations thousands of blocks deep. And in August–September 2025 the Qubic mining pool claimed a majority of Monero’s mining power — analysts later put it nearer 28–35% — and caused 6-block and then 18-block reorganizations by withholding blocks: that is selfish mining, two slides on.</aside>
 </section>
 <section id="confirm">
 <div class="story"><p class="sl">FESTPASS</p><p class="sx">How long should FestPass wait before handing over a ticket?</p></div>
@@ -1134,7 +1134,7 @@ Real world: Bitcoin has never suffered this; renting that much mining power is n
 <div class="src"><p class="sk">SOURCES</p><p>Computed with Nakamoto, “Bitcoin: A Peer-to-Peer Electronic Cash System”, 2008, §11</p></div>
 <aside>22:15–23:00. If running late, skip this one. Bridge: so how long should FestPass wait before treating a sale as final?
 
-This is the maths behind “wait for confirmations”, straight from section 11 of the Bitcoin whitepaper. Treat the honest chain and the attacker as racing; the attacker’s chance of ever catching up from z blocks behind drops exponentially in z — as long as the attacker has less than half the power.
+This is the maths behind “wait for confirmations”, computed with the formula in section 11 of the Bitcoin whitepaper. Treat the honest chain and the attacker as racing; the attacker’s chance of ever catching up from z blocks behind drops exponentially in z — as long as the attacker has less than half the power.
 
 Read the chart: with 10% of the mining power, after one confirmation the attacker still has a 20% chance; after six it is 0.02%. With 30%, six confirmations still leave a 13% chance. At 50% or more, the probability is 1 no matter how long you wait — that’s the 51% attack.
 
@@ -1187,7 +1187,7 @@ Click. Frame 3: if instead the attacker had found two blocks in a row, it publis
 
 Because honest miners waste work, the attacker’s share of all rewards rises above its share of mining power. Eyal and Sirer (FC 2014) showed this pays above roughly a third of the mining power, and above a quarter if the attacker wins most ties. Bahrani, Neuder and Weinberg (AFT 2025) show that once MEV and transaction fees are counted, the threshold falls by a further 22%.
 
-In the wild: in August–September 2025 the Qubic pool did this to Monero, causing a 6-block and then an 18-block reorganisation that reversed about 117 transactions. A nice BAR twist: Lee & Kim (AFT 2026) estimate that at Qubic’s mining power the campaign mostly earned less than honest mining would have — it was partly a publicity stunt for Qubic’s own token. Not every attacker is purely rational, which is exactly why we also need defences that don’t depend on motives.
+In the wild: in August–September 2025 the Qubic pool did this to Monero, causing a 6-block and then an 18-block reorganization that reversed about 117 transactions. A nice BAR twist: Lee & Kim (AFT 2026) estimate that at Qubic’s mining power the campaign mostly earned less than honest mining would have — it was partly a publicity stunt for Qubic’s own token. Not every attacker is purely rational, which is exactly why we also need defences that don’t depend on motives.
 
 Ask: why does being well connected help the attacker? (It wins more ties in frame 2.)</aside>
 </section>
@@ -1262,6 +1262,7 @@ Ask: why can’t a fresh Bitcoin node be fooled this way? (A fake history in pro
 <x-connector x1="160" y1="180" x2="300" y2="60" style="color:#F59A45; border-width:3px"></x-connector>
 <x-connector x1="160" y1="180" x2="600" y2="300" style="color:#C5CEDB; border-width:3px"></x-connector>
 <x-connector x1="480" y1="60" x2="960" y2="60" style="color:#F59A45; border-width:3px"></x-connector>
+<p class="glabel" style="left:500px; top:2px; width:440px; color:#F59A45; font-weight:600">1 · Attacker proposes A*, but hides it</p>
 <p class="glabel fragment" data-fragment-index="1" style="left:800px; top:266px; width:700px; color:#F7F6F2">2 · Honest proposer builds B on the old head</p>
 <p class="glabel fragment" data-fragment-index="2" style="left:500px; top:140px; width:700px; color:#F59A45; font-weight:600">3 · Attacker releases A* with its own votes: A* outweighs B</p>
 <p class="glabel fragment" data-fragment-index="3" style="left:800px; top:306px; width:700px; color:#F59A45; font-weight:600">4 · B is orphaned; the attacker builds C on A*</p>
@@ -1314,7 +1315,7 @@ Fix today: proposer boost. A block that arrives on time gets temporary extra wei
 
 A liveness failure with no hacking at all. Follow one transaction from left to right.
 
-The user signs a transaction; it sits in the public mempool (or goes privately to a builder). Since the Merge, most Ethereum blocks are assembled by specialised builders, passed through relays, and only signed by the validator chosen as proposer (proposer–builder separation). Each orange box can silently leave a transaction out.
+The user signs a transaction; it sits in the public mempool (or goes privately to a builder). Since the Merge, most Ethereum blocks are assembled by specialized builders, passed through relays, and only signed by the validator chosen as proposer (proposer–builder separation). Each orange box can silently leave a transaction out.
 
 How concentrated is it? Yang, Nayak and Zhang (IEEE S&P 2025) found two builders producing over 85% of blocks. After the US sanctioned Tornado Cash in 2022, about 79% of blocks at the November 2022 peak came through relays that refused sanctioned transactions. No rule was broken — a supermajority just agreed to exclude some users.
 
@@ -1355,7 +1356,7 @@ Walk the table. If you vote honest and the attack fails, you get your normal rew
 
 Click 1: whatever anyone else does, voting attacker pays more. Click 2: so rational voters all vote attacker, and the attack succeeds. Click 3: the punchline — the bribe was only promised if the attack failed, so it costs the attacker nothing. This is Vitalik Buterin’s 2015 “P + ε attack”: rewards alone can’t secure a system against a credible briber.
 
-The economic fix: make deviation itself costly. In a finality protocol, joining the attacker’s fork means contradicting a vote you already signed (for example, a finalised checkpoint); the two signatures are evidence, and you lose stake in either column. With Ethereum’s correlation penalty, if a third of stake defects together, they lose everything. Recent research shows bribes can now be paid trustlessly by smart contract (Sóoki-Tóth et al., 2025), and that coordination tricks can remove the risk of failed attempts (“Too Late to Slash”, 2026) — so this is still an open problem.</aside>
+The economic fix: make deviation itself costly. In a finality protocol, joining the attacker’s fork means contradicting a vote you already signed (for example, a finalized checkpoint); the two signatures are evidence, and you lose stake in either column. With Ethereum’s correlation penalty, if a third of stake defects together, they lose everything. Recent research shows bribes can now be paid trustlessly by smart contract (Sóoki-Tóth et al., 2025), and that coordination tricks can remove the risk of failed attempts (“Too Late to Slash”, 2026) — so this is still an open problem.</aside>
 </section>
 <section id="spof">
 <div class="story"><p class="sl">FESTPASS</p><p class="sx">Even big chains lean on a few hidden players.</p></div>
@@ -1381,7 +1382,7 @@ Rollups: most Ethereum layer-2 rollups still have a single sequencer that orders
 
 Bridges: KelpDAO’s rsETH bridge was configured to accept a message signed by a single verifier; in April 2026 a forged message released 116,500 rsETH (~$292M).
 
-Question: which of these four would you fix first, and how? (Good answers: more independent operators; client and cloud diversity; decentralised sequencers; m-of-n verifiers from different organisations.)</aside>
+Question: which of these four would you fix first, and how? (Good answers: more independent operators; client and cloud diversity; decentralized sequencers; m-of-n verifiers from different organizations.)</aside>
 </section>
 <section id="clients" class="dark">
 <div class="story"><p class="sl">FESTPASS</p><p class="sx">One bug or one cloud outage can stop your sale.</p></div>
@@ -1398,10 +1399,10 @@ Question: which of these four would you fix first, and how? (Good answers: more 
 <x-connector x1="320" y1="56" x2="320" y2="296" head="none" style="color:#F7F6F2; border-width:3px; border-style:dashed"></x-connector>
 <x-connector x1="640" y1="56" x2="640" y2="296" head="none" style="color:#F7F6F2; border-width:3px; border-style:dashed"></x-connector>
 <p class="axis" style="left:200px; top:308px; width:240px; text-align:center; color:#C5CEDB">⅓: a bug can halt finality</p>
-<p class="axis" style="left:520px; top:308px; width:260px; text-align:center; color:#C5CEDB">⅔: a bug can finalise a bad chain</p>
+<p class="axis" style="left:520px; top:308px; width:260px; text-align:center; color:#C5CEDB">⅔: a bug can finalize a bad chain</p>
 </div>
 <div class="col grow" style="gap:24px">
-<div class="card"><p class="tag">MAY 2023</p><p>Ethereum stopped finalising twice (≈25 min, then over an hour) when Prysm and Teku nodes were overloaded. Lighthouse kept going.</p></div>
+<div class="card"><p class="tag">MAY 2023</p><p>Ethereum stopped finalizing twice (≈25 min, then over an hour) when Prysm and Teku nodes were overloaded. Lighthouse kept going.</p></div>
 <div class="card"><p class="tag">OCT 2025</p><p>An AWS outage took Infura and Coinbase down for hours and slowed Base. Ethereum ran; access to it didn’t.</p></div>
 </div>
 </div>
@@ -1411,9 +1412,9 @@ Question: which of these four would you fix first, and how? (Good answers: more 
 
 Two kinds of hidden single point: everyone running the same code, and everyone running on the same infrastructure.
 
-Client diversity. Ethereum deliberately has several independent client implementations. If one client holds more than a third of validators, a bug in it can stop finality; if it holds more than two-thirds, a bug could finalise an invalid chain, and every validator on that client would be stuck on it — and penalised when the rest of the network moves on. In January 2024 Geth ran on an estimated 84% of validators; after public pressure (Coinbase moved about half its validators to Nethermind) the ethereum.org snapshot from October 2025 shows about 41%.
+Client diversity. Ethereum deliberately has several independent client implementations. If one client holds more than a third of validators, a bug in it can stop finality; if it holds more than two-thirds, a bug could finalize an invalid chain, and every validator on that client would be stuck on it — and penalized when the rest of the network moves on. In January 2024 Geth ran on an estimated 84% of validators; after public pressure (Coinbase moved about half its validators to Nethermind) the ethereum.org snapshot from October 2025 shows about 41%.
 
-May 2023: the beacon chain stopped finalising twice, for about 25 minutes and then over an hour, because Prysm and Teku nodes were overwhelmed processing old attestations. Lighthouse nodes kept working, and the inactivity leak was triggered for the first time. No attack — but an attacker who found such a bug could trigger it on purpose. Research tools hunt for exactly these bugs: differential fuzzers such as Fluffy (OSDI 2021), LOKI (NDSS 2023) and MPFuzz for mempool DoS (USENIX Security 2024).
+May 2023: the beacon chain stopped finalizing twice, for about 25 minutes and then over an hour, because Prysm and Teku nodes were overwhelmed processing old attestations. Lighthouse nodes kept working, and the inactivity leak was triggered for the first time. No attack — but an attacker who found such a bug could trigger it on purpose. Research tools hunt for exactly these bugs: differential fuzzers such as Fluffy (OSDI 2021), LOKI (NDSS 2023) and MPFuzz for mempool DoS (USENIX Security 2024).
 
 October 2025: an AWS us-east-1 outage lasting many hours took down Infura’s RPC endpoints (which MetaMask uses by default) and degraded Coinbase for over three hours; the Base rollup lost capacity for about an hour. Ethereum itself kept producing blocks; users just couldn’t reach it.</aside>
 </section>
@@ -1455,7 +1456,7 @@ October 2025: an AWS us-east-1 outage lasting many hours took down Infura’s RP
 <div class="life"><p class="ll">IN REAL LIFE</p><p class="lx">Two ways to stop exam cheating: tamper-proof answer sheets, and expulsion for anyone caught.</p></div>
 <aside>30:45–31:45. Bridge: that’s the problem. Now the defences — and there are exactly two kinds.
 
-This is the map for parts 4 and 5. Every fix for a consensus failure is one of two kinds, and they line up with our formula and our players. Cryptographic fixes change what is possible: they make cheating impossible or provable, raising P(caught) — that is how you handle Byzantine players, up to a threshold. Economic fixes change what is profitable: they raise the penalty and the value of staying honest — that is how you handle rational players.
+This is the map for parts 4 and 5. Every fix for a consensus failure is one of two kinds, and they line up with our formula and our players. Cryptographic fixes change what is possible: they make cheating impossible or provable, raising Pr[caught] — that is how you handle Byzantine players, up to a threshold. Economic fixes change what is profitable: they raise the penalty and the value of staying honest — that is how you handle rational players.
 
 Left pillar: signed votes, so cheating leaves proof; split keys, so no single machine can sign; inclusion lists and encrypted transactions, so nobody can pick and choose; and bridges that check a proof instead of trusting a few keys. Right pillar: a deposit you lose if you cheat; penalties that grow when many cheat together; a stake that slowly drains if you stall the chain; and the overall test that an attack must cost more than it earns.
 
@@ -1468,13 +1469,13 @@ When both fail there is a last resort, the social layer: the community forks awa
 <div class="row" style="gap:8px; margin-top:28px; align-items:stretch">
 <div class="box grow fadein" style="--i:0"><p class="bt">1 · Every vote is signed</p><p>nobody can forge yours</p></div>
 <x-connector style="width:40px; height:0px; align-self:center; color:#9AA5B5; border-width:3px"></x-connector>
-<div class="box grow fadein" style="--i:1"><p class="bt">2 · ⅔ signatures</p><p>form a certificate</p></div>
+<div class="box grow fadein" style="--i:1"><p class="bt">2 · Over ⅔ sign</p><p>that forms a certificate</p></div>
 <x-connector style="width:40px; height:0px; align-self:center; color:#9AA5B5; border-width:3px"></x-connector>
 <div class="box grow fadein" style="--i:2"><p class="bt">3 · Anyone can check it</p><p>no trusted referee</p></div>
 <x-connector style="width:40px; height:0px; align-self:center; color:#9AA5B5; border-width:3px"></x-connector>
 <div class="box or grow fadein" style="--i:3"><p class="bt">4 · Two conflicting votes</p><p>= proof of cheating</p></div>
 </div>
-<p class="hb" style="margin-top:24px">In the formula: cryptography makes the gain impossible, or pushes P(caught) to 1.</p>
+<p class="hb" style="margin-top:24px">In the formula: cryptography makes the gain impossible, or pushes Pr[caught] to 1.</p>
 <p class="tag" style="color:#9AA5B5; margin-top:28px; margin-bottom:12px">COMING UP</p>
 <div class="row" style="gap:16px; align-items:stretch">
 <div class="card" style="padding:16px 22px; gap:4px"><p class="tag bl">QUORUMS</p><p>why ⅔ turns cheating into proof</p></div>
@@ -1489,9 +1490,9 @@ School context: signatures and hashes were covered in Prof. C Pandurangan’s cr
 
 Start with the assumption, because everything depends on it: fewer than a third of validators are Byzantine, and everyone else follows the rules. Under that assumption, cryptography gives guarantees that don’t depend on anyone’s motives.
 
-Walk the four boxes. Every vote is digitally signed, so nobody can forge your vote. Two-thirds of the signatures together form a certificate. Anyone — a light client on a phone, another chain — can check that certificate without trusting a referee. And because every vote is signed, a validator who votes for two conflicting blocks has produced evidence against itself.
+Walk the four boxes. Every vote is digitally signed, so nobody can forge your vote. Signatures from more than two-thirds of the validators together form a certificate. Anyone — a light client on a phone, another chain — can check that certificate without trusting a referee. And because every vote is signed, a validator who votes for two conflicting blocks has produced evidence against itself.
 
-In the formula from part 2, cryptography works on two terms: some cheating becomes impossible (you can’t forge a signature or a hash), and the rest becomes provable, which pushes P(caught) towards 1.
+In the formula from part 2, cryptography works on two terms: some cheating becomes impossible (you can’t forge a signature or a hash), and the rest becomes provable, which pushes Pr[caught] towards 1.
 
 The next four slides are the main cryptographic tools, and each carries an “answers” tag at the top right naming the part-3 attack it fixes: why two-thirds quorums turn cheating into proof; how to pick the next block proposer so nobody can bias it; how to take away the veto of a few block builders; and how to stop one key from controlling everything.</aside>
 </section>
@@ -1524,7 +1525,7 @@ The next four slides are the main cryptographic tools, and each carries an “an
 <div class="answer fragment" style="margin-top:8px"><p><b>Both X and Y certified?</b> Then the overlap signed both. Their signatures are the proof — slash them. This is <span style="color:#F59A45">accountable safety</span>.</p></div>
 </div>
 </div>
-<div class="life"><p class="ll">IN REAL LIFE</p><p class="lx">Two committees each need ⅔ of the faculty, so an honest professor sits on both and won’t sign both minutes.</p></div>
+<div class="life"><p class="ll">IN REAL LIFE</p><p class="lx">Two committees each need more than ⅔ of the faculty, so an honest professor sits on both and won’t sign both minutes.</p></div>
 <div class="src"><p class="sk">SOURCES</p><p>Buterin &amp; Griffith, “Casper the Friendly Finality Gadget”, 2017</p></div>
 <aside>32:45–34:00. Bridge: where the two-thirds comes from, and why it turns cheating into proof.
 
@@ -1613,7 +1614,7 @@ Ask the question. Answer: inclusion lists mainly stop censorship (forced inclusi
 <section id="keysplit" class="dark">
 <div class="story"><p class="sl">FESTPASS</p><p class="sx">Your admin key is a Ronin waiting to happen.</p></div>
 <div class="link"><p class="lk">← ANSWERS</p><p class="lt">Ronin and hidden single points</p></div>
-<div class="head" style="margin-bottom:32px"><p class="eyebrow">4 · CRYPTO SECURITY · NO SINGLE KEY</p><h2>Replace “trust this key” with math</h2></div>
+<div class="head" style="margin-bottom:32px"><p class="eyebrow">4 · CRYPTO SECURITY · NO SINGLE KEY</p><h2>Replace “trust this key” with maths</h2></div>
 <div class="row" style="gap:64px; align-items:flex-start">
 <div class="col grow" style="gap:12px">
 <p class="tag bl">VALIDATOR KEYS · DISTRIBUTED VALIDATORS</p>
@@ -1647,7 +1648,7 @@ Ask the question. Answer: inclusion lists mainly stop censorship (forced inclusi
 <div class="row" style="gap:12px; align-items:center">
 <div class="box grow" style="padding:16px"><p>Chain A</p></div>
 <x-connector style="width:48px; height:0px; color:#9AA5B5; border-width:3px"></x-connector>
-<div class="box bl grow" style="padding:16px"><p class="bt" style="font-size:24px">Proof A finalised it</p></div>
+<div class="box bl grow" style="padding:16px"><p class="bt" style="font-size:24px">Proof A finalized it</p></div>
 <x-connector style="width:48px; height:0px; color:#9AA5B5; border-width:3px"></x-connector>
 <div class="box grow" style="padding:16px"><p>Chain B verifies</p></div>
 </div>
@@ -1662,7 +1663,7 @@ Two cryptographic fixes for single points of failure — the problem behind Roni
 
 Left — distributed validator technology (DVT, e.g. Obol and SSV). Before: one validator key on one server. If that machine goes offline, the validator misses duties; if it’s hacked, the key can be used to sign conflicting votes and get slashed. After: the key is generated jointly (distributed key generation) and split into shares held by four operators. Using threshold BLS signatures, any 3 of the 4 together produce a normal-looking signature; no single operator can sign alone, and one operator going down doesn’t stop the validator.
 
-Right — light-client and zero-knowledge bridges. Before: a bridge trusts a small multisig (Ronin: 5 of 9 keys, four held by one company). After: Chain B runs a light client of Chain A — it checks a succinct proof (often a zero-knowledge proof) that Chain A’s own validator set finalised the deposit. To fake it you must now attack Chain A’s consensus, not steal a few keys.
+Right — light-client and zero-knowledge bridges. Before: a bridge trusts a small multisig (Ronin: 5 of 9 keys, four held by one company). After: Chain B runs a light client of Chain A — it checks a succinct proof (often a zero-knowledge proof) that Chain A’s own validator set finalized the deposit. To fake it you must now attack Chain A’s consensus, not steal a few keys.
 
 Ask the question. Answer: the bridge “after” — Ronin’s attacker would have needed to break the security of Ethereum-scale consensus rather than five keys. (DVT also helps in the sense that one hacked server would not be enough.)</aside>
 </section>
@@ -1672,7 +1673,7 @@ Ask the question. Answer: the bridge “after” — Ronin’s attacker would ha
 <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px">
 <div class="card rise" style="--i:0; padding:24px 30px"><div class="row" style="gap:28px; align-items:center"><div class="col grow" style="gap:8px"><p class="tag">1 · COUNTS KEYS, NOT OWNERS</p><p>Sky Mavis ran four of the nine keys and could still sign for a fifth. Five was enough.</p></div>
 <svg aria-label="Nine keys; five, highlighted, within one company's reach" width="210" height="128" viewBox="0 0 210 128" style="flex:none"><circle cx="14" cy="18" r="11" fill="#F59A45" stroke="#D0620F" stroke-width="4"/><line x1="25" y1="18" x2="58" y2="18" stroke="#D0620F" stroke-width="4" stroke-linecap="round"/><line x1="48" y1="18" x2="48" y2="29" stroke="#D0620F" stroke-width="4" stroke-linecap="round"/><line x1="56" y1="18" x2="56" y2="26" stroke="#D0620F" stroke-width="4" stroke-linecap="round"/><circle cx="88" cy="18" r="11" fill="#F59A45" stroke="#D0620F" stroke-width="4"/><line x1="99" y1="18" x2="132" y2="18" stroke="#D0620F" stroke-width="4" stroke-linecap="round"/><line x1="122" y1="18" x2="122" y2="29" stroke="#D0620F" stroke-width="4" stroke-linecap="round"/><line x1="130" y1="18" x2="130" y2="26" stroke="#D0620F" stroke-width="4" stroke-linecap="round"/><circle cx="162" cy="18" r="11" fill="#F59A45" stroke="#D0620F" stroke-width="4"/><line x1="173" y1="18" x2="206" y2="18" stroke="#D0620F" stroke-width="4" stroke-linecap="round"/><line x1="196" y1="18" x2="196" y2="29" stroke="#D0620F" stroke-width="4" stroke-linecap="round"/><line x1="204" y1="18" x2="204" y2="26" stroke="#D0620F" stroke-width="4" stroke-linecap="round"/><circle cx="14" cy="64" r="11" fill="#F59A45" stroke="#D0620F" stroke-width="4"/><line x1="25" y1="64" x2="58" y2="64" stroke="#D0620F" stroke-width="4" stroke-linecap="round"/><line x1="48" y1="64" x2="48" y2="75" stroke="#D0620F" stroke-width="4" stroke-linecap="round"/><line x1="56" y1="64" x2="56" y2="72" stroke="#D0620F" stroke-width="4" stroke-linecap="round"/><circle cx="88" cy="64" r="11" fill="#F59A45" stroke="#D0620F" stroke-width="4"/><line x1="99" y1="64" x2="132" y2="64" stroke="#D0620F" stroke-width="4" stroke-linecap="round"/><line x1="122" y1="64" x2="122" y2="75" stroke="#D0620F" stroke-width="4" stroke-linecap="round"/><line x1="130" y1="64" x2="130" y2="72" stroke="#D0620F" stroke-width="4" stroke-linecap="round"/><circle cx="162" cy="64" r="11" fill="none" stroke="#9AA5B5" stroke-width="4"/><line x1="173" y1="64" x2="206" y2="64" stroke="#9AA5B5" stroke-width="4" stroke-linecap="round"/><line x1="196" y1="64" x2="196" y2="75" stroke="#9AA5B5" stroke-width="4" stroke-linecap="round"/><line x1="204" y1="64" x2="204" y2="72" stroke="#9AA5B5" stroke-width="4" stroke-linecap="round"/><circle cx="14" cy="110" r="11" fill="none" stroke="#9AA5B5" stroke-width="4"/><line x1="25" y1="110" x2="58" y2="110" stroke="#9AA5B5" stroke-width="4" stroke-linecap="round"/><line x1="48" y1="110" x2="48" y2="121" stroke="#9AA5B5" stroke-width="4" stroke-linecap="round"/><line x1="56" y1="110" x2="56" y2="118" stroke="#9AA5B5" stroke-width="4" stroke-linecap="round"/><circle cx="88" cy="110" r="11" fill="none" stroke="#9AA5B5" stroke-width="4"/><line x1="99" y1="110" x2="132" y2="110" stroke="#9AA5B5" stroke-width="4" stroke-linecap="round"/><line x1="122" y1="110" x2="122" y2="121" stroke="#9AA5B5" stroke-width="4" stroke-linecap="round"/><line x1="130" y1="110" x2="130" y2="118" stroke="#9AA5B5" stroke-width="4" stroke-linecap="round"/><circle cx="162" cy="110" r="11" fill="none" stroke="#9AA5B5" stroke-width="4"/><line x1="173" y1="110" x2="206" y2="110" stroke="#9AA5B5" stroke-width="4" stroke-linecap="round"/><line x1="196" y1="110" x2="196" y2="121" stroke="#9AA5B5" stroke-width="4" stroke-linecap="round"/><line x1="204" y1="110" x2="204" y2="118" stroke="#9AA5B5" stroke-width="4" stroke-linecap="round"/></svg></div></div>
-<div class="card rise" style="--i:1; padding:24px 30px"><div class="row" style="gap:28px; align-items:center"><div class="col grow" style="gap:8px"><p class="tag">2 · A CLIFF AT ⅓</p><p>Below a third Byzantine: guaranteed. Just above it: no guarantee at all.</p></div>
+<div class="card rise" style="--i:1; padding:24px 30px"><div class="row" style="gap:28px; align-items:center"><div class="col grow" style="gap:8px"><p class="tag">2 · A CLIFF AT ⅓</p><p>Below a third Byzantine: guaranteed. At a third or more: no guarantee at all.</p></div>
 <div style="position:relative; width:270px; height:150px; flex:none">
 <svg aria-label="Step chart: safety guaranteed until one third of validators are Byzantine, then no guarantee" width="270" height="120" viewBox="0 0 270 120" style="position:absolute; left:0px; top:0px">
 <line x1="8" y1="110" x2="262" y2="110" stroke="#8A8F98" stroke-width="2"/>
@@ -1689,7 +1690,7 @@ Ask the question. Answer: the bridge “after” — Ronin’s attacker would ha
 <div class="card rise" style="--i:2; padding:24px 30px; gap:8px"><p class="tag">3 · CAN’T READ MOTIVES</p><p>A rational cartel signs perfectly valid blocks that just leave your fans out.</p></div>
 <div class="card rise" style="--i:3; padding:24px 30px; gap:8px"><p class="tag">4 · CAN’T SEE OFF-CHAIN DEALS</p><p>A bribe paid somewhere else leaves no signature to check.</p></div>
 </div>
-<p class="hl" style="margin-top:32px">Cryptography sets P(caught), but only for what it can prove. For everything else we need the other side of the formula: economics.</p>
+<p class="hl" style="margin-top:32px">Cryptography sets Pr[caught], but only for what it can prove. For everything else we need the other side of the formula: economics.</p>
 <div class="life"><p class="ll">IN REAL LIFE</p><p class="lx">Nine genuine keys, five within one company’s reach: every signature checked out, and the vault still emptied.</p></div>
 <div class="src"><p class="sk">SOURCES</p><p>Sky Mavis post-mortem (Apr 2022)</p></div>
 <aside>36:45–38:00. Bridge: cryptography is powerful, but Ronin shows exactly where it stops.
@@ -1698,16 +1699,17 @@ Go back to the opening story. Every one of the five signatures that drained Roni
 
 Four blind spots. One: cryptography counts keys, not owners. Nine keys looked like nine independent parties, but four sat with one company and a fifth was a forgotten permission. Two: guarantees are a cliff. Below a third Byzantine, safety is guaranteed; just above it, there is no guarantee at all — nothing degrades gracefully. Three: cryptography can’t read motives. A rational cartel of builders produces blocks that are perfectly valid and perfectly signed; they simply leave your fans’ purchases out. Four: it can’t see deals made elsewhere. A bribe paid on another chain, in cash or as a favour leaves no signature to verify.
 
-So, in our formula, cryptography controls P(caught) only for faults it can prove. For everything else — motives, groups, outside payments — we need the other side of the formula: penalties and rewards. That’s economics.</aside>
+So, in our formula, cryptography controls Pr[caught] only for faults it can prove. For everything else — motives, groups, outside payments — we need the other side of the formula: penalties and rewards. That’s economics.</aside>
 </section>
 <section id="econ" class="dark">
 <div class="story"><p class="sl">FESTPASS</p><p class="sx">Make cheating on FestPass’s chain cost more than it pays.</p></div>
 <div class="head" style="margin-bottom:28px"><p class="eyebrow">5 · ECONOMIC SECURITY · SECOND LINE OF DEFENCE</p><h2>Economics: make honesty the best move</h2></div>
 <div class="card" style="flex:none; padding:18px 28px; flex-direction:row; align-items:center; gap:24px; border:3px solid #F59A45"><p class="tag" style="white-space:nowrap">ASSUMES</p><p style="color:#F7F6F2">Players are rational: they compare payoffs before every move.</p></div>
-<div class="fxrow" style="margin-top:28px">
+<p class="tag" style="color:#9AA5B5; margin-top:24px; margin-bottom:12px">DESIGN GOAL · A RATIONAL PLAYER STAYS HONEST WHEN</p>
+<div class="fxrow">
 <div class="fx"><p class="fxv">Gain</p><p class="fxl">what cheating earns</p></div>
 <p class="fxo">&lt;</p>
-<div class="fx"><p class="fxv">P(caught)</p><p class="fxl">from cryptography</p></div>
+<div class="fx"><p class="fxv">Pr[caught]</p><p class="fxl">from cryptography</p></div>
 <p class="fxo">×</p>
 <p class="fxo fxb">(</p>
 <div class="fx or"><p class="fxv">Penalty</p><p class="fxl">make it big</p></div>
@@ -1720,18 +1722,18 @@ So, in our formula, cryptography controls P(caught) only for faults it can prove
 <div class="card rise" style="--i:1; padding:22px 28px; gap:6px"><p class="tag">REWARDS</p><p style="color:#F7F6F2">Paid every epoch (~6.4 min) you follow the rules</p></div>
 <div class="card rise" style="--i:2; padding:22px 28px; gap:6px"><p class="tag">PRICES</p><p style="color:#F7F6F2">Every action costs a fee, so spam and attacks cost money</p></div>
 </div>
-<p class="hb" style="margin-top:28px">Ethereum, June 2026: ~43M ETH staked. Finalising a conflicting block needs ⅓ of it: about 14M ETH at risk.</p>
+<p class="hb" style="margin-top:28px">Ethereum, June 2026: ~43M ETH staked. Finalizing a conflicting block needs ⅓ of it: about 14M ETH at risk.</p>
 <div class="life"><p class="ll">IN REAL LIFE</p><p class="lx">A hostel caution deposit: break the rules and lose it; behave and get it back.</p></div>
 <div class="src"><p class="sk">SOURCES</p><p>Lido H1 2026 report (staked ETH on 30 June 2026)</p></div>
 <aside>38:00–39:15. Bridge: so the second line of defence works on motives: economics.
 
 The assumption changes: instead of “fewer than a third are Byzantine”, economic security assumes players are rational and compare payoffs. That’s a much better description of a professional staking company.
 
-Look at the same formula, now flipped: we want the gain from cheating to be smaller than what the cheater expects to lose. Cryptography already gave us P(caught). Economics works on the other two terms: make the penalty big, and make the stream of honest rewards worth keeping.
+Look at the same formula, now flipped: we want the gain from cheating to be smaller than what the cheater expects to lose. Cryptography already gave us Pr[caught]. Economics works on the other two terms: make the penalty big, and make the stream of honest rewards worth keeping.
 
 Each economic tool slide again carries an “answers” tag pointing back to the attack it fixes. Three levers. Stake: validators lock a deposit that is slashed if they are caught. Rewards: honest validators are paid every epoch (about 6.4 minutes), so behaving well has a steady payoff. Prices: every action costs a fee — gas on Ethereum — so spam and attacks cost real money.
 
-Make it concrete: in June 2026 about 43 million ETH was staked on Ethereum. To finalise a conflicting block you need a third of that stake to sign both sides — about 14 million ETH that would be slashed. That number, not the cryptography, is what a rational attacker compares against the prize.</aside>
+Make it concrete: in June 2026 about 43 million ETH was staked on Ethereum. To finalize a conflicting block you need a third of that stake to sign both sides — about 14 million ETH that would be slashed. That number, not the cryptography, is what a rational attacker compares against the prize.</aside>
 </section>
 <section id="accountable">
 <div class="story"><p class="sl">FESTPASS</p><p class="sx">Cheat on FestPass’s chain and you lose your deposit.</p></div>
@@ -1779,11 +1781,11 @@ Make it concrete: in June 2026 about 43 million ETH was staked on Ethereum. To f
 
 This is the core safeguard for safety failures, and it combines both pillars.
 
-Cryptography (steps 1–4): every vote is signed. Votes are gossiped, so everyone sees them. If one key signs two conflicting votes — two different blocks for the same slot, or two finality votes that contradict each other — any node can detect it, and anyone can package both signed messages as evidence and submit it on-chain. No trusted judge is needed: the signatures are the proof. Remember the quorum picture: if two conflicting blocks are ever finalised, at least a third of the stake must have signed both — so they are all provably guilty.
+Cryptography (steps 1–4): every vote is signed. Votes are gossiped, so everyone sees them. If one key signs two conflicting votes — two different blocks for the same slot, or two finality votes that contradict each other — any node can detect it, and anyone can package both signed messages as evidence and submit it on-chain. No trusted judge is needed: the signatures are the proof. Remember the quorum picture: if two conflicting blocks are ever finalized, at least a third of the stake must have signed both — so they are all provably guilty.
 
 Economics (step 5 and the chart): the slashed validator loses part of its stake and is forced out. On Ethereum there’s a small initial penalty and then a correlation penalty, applied about 18 days later: three times the share of all stake slashed in the surrounding 36 days, capped at the whole balance. So a single validator who double-signs by accident (say, running the same key on two machines) loses little — but if a third of the stake is slashed together, as any attack on finality requires, they lose everything. The penalty is designed to scale with how much the misbehaviour looks like a coordinated attack.
 
-Ask: why not just burn everything every time? (Honest operators make mistakes; harsh penalties for accidents would push people to large, “safe” staking providers — centralisation.)</aside>
+Ask: why not just burn everything every time? (Honest operators make mistakes; harsh penalties for accidents would push people to large, “safe” staking providers — centralization.)</aside>
 </section>
 <section id="provable">
 <div class="story"><p class="sl">FESTPASS</p><p class="sx">Some attacks on FestPass leave no evidence to punish.</p></div>
@@ -1805,7 +1807,7 @@ Ask: why not just burn everything every time? (Honest operators make mistakes; h
 
 Slashing can only punish faults that are provable on-chain — “uniquely attributable” faults. Signing two blocks for one slot, or two conflicting finality votes (including “surround” votes), leaves two signatures that anyone can submit as evidence; Ethereum even pays a small reward to whoever reports them.
 
-But many deviations leave no proof. Was a transaction censored, or was the block simply full? Was a block withheld on purpose, or was the network slow? A bribe agreed off-chain leaves nothing on-chain at all. In our formula, P(caught) is close to zero, so no penalty, however large, changes a rational player’s choice. These need other tools: inclusion lists for censorship, the inactivity leak for stalls, and reward rules that don’t pay for withholding.
+But many deviations leave no proof. Was a transaction censored, or was the block simply full? Was a block withheld on purpose, or was the network slow? A bribe agreed off-chain leaves nothing on-chain at all. In our formula, Pr[caught] is close to zero, so no penalty, however large, changes a rational player’s choice. These need other tools: inclusion lists for censorship, the inactivity leak for stalls, and reward rules that don’t pay for withholding.
 
 Ask: why can’t Ethereum simply slash validators who censor? (Because an honest validator with a full block or a slow connection looks the same — punishing it would hurt honest operators, the altruistic ones we must protect.)</aside>
 </section>
@@ -1898,7 +1900,7 @@ Restaking (EigenLayer, Symbiotic and others) lets validators pledge the same sta
 
 The problem is in the inequality on the right. The cost of corruption is counted once — the stake can only be burned once. The profit from corruption is summed over every service the stake backs. Worked example (made-up numbers): a $5M stake backs ten services holding $1M each. Attack one and you lose more than you gain; attack all ten together and you gain $10M for a $5M loss. Worse, a slash from one service shrinks the stake behind the others, which can make them profitable to attack next — a cascade.
 
-Durvasula and Roughgarden (ITCS 2025) make this precise: if attack costs exceed profits by a 10% buffer, a sudden loss of 0.1% of stake (say from a software bug) can’t grow into more than 1.1%. The safeguards are economic: overcollateralise, limit how many services one stake backs, and spread services across independent operators.
+Durvasula and Roughgarden (ITCS 2025) make this precise: if attack costs exceed profits by a 10% buffer, a sudden loss of 0.1% of stake (say from a software bug) can’t grow into more than 1.1%. The safeguards are economic: overcollateralize, limit how many services one stake backs, and spread services across independent operators.
 
 Ask: would you let your stake secure ten services for ten times the reward?</aside>
 </section>
@@ -1942,7 +1944,7 @@ Bottom row: every platform needs some bound. The EVM charges gas per opcode; Sol
 <div class="story"><p class="sl">FESTPASS</p><p class="sx">What if the attacker doesn’t care about the deposit?</p></div>
 <div class="head" style="margin-bottom:32px"><p class="eyebrow">5 · ECONOMIC SECURITY · ITS BLIND SPOTS</p><h2>When the money doesn’t add up</h2></div>
 <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px">
-<div class="card rise" style="--i:0; padding:24px 30px; gap:8px"><p class="tag">1 · CAN’T PUNISH WHAT IT CAN’T PROVE</p><p>Censored, or was the block just full? With P(caught) ≈ 0, no penalty helps.</p></div>
+<div class="card rise" style="--i:0; padding:24px 30px; gap:8px"><p class="tag">1 · CAN’T PUNISH WHAT IT CAN’T PROVE</p><p>Censored, or was the block just full? With Pr[caught] ≈ 0, no penalty helps.</p></div>
 <div class="card rise" style="--i:1; padding:24px 30px; gap:8px"><p class="tag">2 · ONE STAKE, MANY PROMISES</p><p>Restaking counts the same deposit for many services at once.</p></div>
 <div class="card rise" style="--i:2; grid-column:1 / -1; padding:24px 30px"><div class="row" style="gap:40px; align-items:center">
 <div class="col grow" style="gap:20px"><div class="col" style="gap:6px"><p class="tag">3 · PROFIT FROM OUTSIDE</p><p>A short bet on the token, or a P + ε bribe, can be worth more than any slash.</p></div><div class="col" style="gap:6px"><p class="tag">4 · PRICE FALLS, SECURITY FALLS</p><p>Stake worth half as much tomorrow protects half as much.</p></div></div>
@@ -1966,7 +1968,7 @@ Bottom row: every platform needs some bound. The EVM charges gas per opcode; Sol
 <div class="life"><p class="ll">IN REAL LIFE</p><p class="lx">A fine deters a driver in a hurry, not someone who wants to cause an accident.</p></div>
 <aside>45:00–46:00. Bridge: economics works on rational players. Here’s where it stops.
 
-Four blind spots, each tied to a term in the formula. One: slashing can only punish what it can prove. Was a FestPass purchase censored, or was the block simply full? Was a block withheld, or was the network slow? If P(caught) is about zero, the size of the penalty doesn’t matter. (Ethereum slashes only provable faults: two blocks for one slot, or two conflicting votes.)
+Four blind spots, each tied to a term in the formula. One: slashing can only punish what it can prove. Was a FestPass purchase censored, or was the block simply full? Was a block withheld, or was the network slow? If Pr[caught] is about zero, the size of the penalty doesn’t matter. (Ethereum slashes only provable faults: two blocks for one slot, or two conflicting votes.)
 
 Two: restaking. When the same stake is pledged to many services, the penalty is counted once but the possible gain adds up across all of them.
 
@@ -1981,7 +1983,7 @@ And finally, the big one: a Byzantine attacker — a saboteur, a state, a rival 
 <p class="hd"></p><p class="hd tag bl">CRYPTOGRAPHIC</p><p class="hd tag">ECONOMIC</p>
 <p class="rh">Built for</p><p class="c">Byzantine players</p><p class="e">Rational players</p>
 <p class="rh">Makes cheating</p><p class="c">Impossible, or provable</p><p class="e">Unprofitable</p>
-<p class="rh">In the formula</p><p class="c">Raises P(caught) to 1</p><p class="e">Raises the penalty and future rewards</p>
+<p class="rh">In the formula</p><p class="c">Raises Pr[caught] to 1</p><p class="e">Raises the penalty and future rewards</p>
 <p class="rh">Measured in</p><p class="c">Independent keys</p><p class="e">Money at risk</p>
 <p class="rh">Breaks when</p><p class="c">Keys concentrate, or ⅓ is crossed</p><p class="e">Outside gain beats the stake, or the price falls</p>
 <p class="rh">How it fails</p><p class="c" style="display:flex; gap:16px; align-items:center"><svg aria-label="Step: full guarantee, then none" width="92" height="36" viewBox="0 0 92 36" style="flex:none"><polyline points="3,7 52,7 52,30 89,30" fill="none" stroke="#2160C4" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Suddenly: a cliff at the threshold</span></p><p class="e" style="display:flex; gap:16px; align-items:center"><svg aria-label="Gradual decline" width="92" height="36" viewBox="0 0 92 36" style="flex:none"><path d="M3,7 C30,8 50,14 89,30" fill="none" stroke="#D0620F" stroke-width="5" stroke-linecap="round"/></svg><span>Quietly: as payoffs shift</span></p>
@@ -1990,7 +1992,7 @@ And finally, the big one: a Byzantine attacker — a saboteur, a state, a rival 
 <div class="life"><p class="ll">IN REAL LIFE</p><p class="lx">Locks stop thieves without asking why; fines deter only those who care about money. A city needs both.</p></div>
 <aside>46:00–47:45. Bridge: we’ve seen both defences and their blind spots. The question of the hour: which makes more sense?
 
-Read across the rows. Cryptographic security is built for Byzantine players: it makes cheating impossible or provable. Economic security is built for rational players: it makes cheating unprofitable. In the formula, cryptography raises P(caught); economics raises the penalty and the future rewards.
+Read across the rows. Cryptographic security is built for Byzantine players: it makes cheating impossible or provable. Economic security is built for rational players: it makes cheating unprofitable. In the formula, cryptography raises Pr[caught]; economics raises the penalty and the future rewards.
 
 They are measured differently: cryptographic security is about how many independent keys an attacker would need; economic security is about how much money the attacker would lose. And they break differently. Cryptography fails when keys concentrate in a few hands, or when the attacker crosses the threshold — and then it fails suddenly, like falling off a cliff. Economics fails when an outside gain beats the stake or the token price falls — and it fails quietly, as payoffs shift, often without anyone noticing until it’s exploited.
 
@@ -2004,7 +2006,7 @@ Point at the two little pictures in the last row: the blue step is cryptography 
 <div class="bmx">
 <p></p><p class="tag bl">CRYPTOGRAPHY</p><p class="tag">ECONOMICS</p>
 <div class="bmh"><p class="L">Byzantine</p><p class="d">does anything · e.g. a rival fest’s hacker</p></div>
-<div class="bm rise" style="--i:0"><p class="v yes">YES, UP TO ⅓</p><p>Forgery is impossible; double votes are provable.</p></div>
+<div class="bm rise" style="--i:0"><p class="v yes">YES, BELOW ⅓</p><p>Forgery is impossible; double votes are provable.</p></div>
 <div class="bm rise" style="--i:1"><p class="v no">NO</p><p>Plays a different game: doesn’t care about the stake.</p></div>
 <div class="bmh"><p class="L">Rational</p><p class="d">does what pays · e.g. a staking firm</p></div>
 <div class="bm rise" style="--i:2"><p class="v part">PARTLY</p><p>Only stops what is impossible or provable.</p></div>
@@ -2070,8 +2072,8 @@ Finality stall: client diversity and distributed validators so one bug or one cl
 <div class="col" style="gap:10px">
 <div class="prow fadein" style="--i:0"><div><p class="pn">Solana</p><p class="pl">Rust</p></div><p>Stake-weighted votes; survives 20% cheating + 20% offline (since Oct 2026)</p><p>Not yet</p><p>2021: bot spam stopped it for 17 hours</p></div>
 <div class="prow fadein" style="--i:1"><div><p class="pn">BNB Smart Chain</p><p class="pl">Solidity</p></div><p>45 elected validators</p><p>Yes</p><p>2022: validators halted the chain after a $570M hack</p></div>
-<div class="prow cons fadein" style="--i:2"><div><p class="pn">Cosmos chains</p><p class="pl">Go</p></div><p>⅔ must sign, or the chain stops</p><p>Yes: 5% and a lifetime ban</p><p>Chooses stopping over splitting</p></div>
-<div class="prow fadein" style="--i:3"><div><p class="pn">Sui</p><p class="pl">Move</p></div><p>⅔ of stake must agree</p><p>Rewards only, never stake</p><p>2025: validators froze $162M of stolen funds</p></div>
+<div class="prow cons fadein" style="--i:2"><div><p class="pn">Cosmos chains</p><p class="pl">Go</p></div><p>Over ⅔ must sign, or the chain stops</p><p>Yes: 5% and a lifetime ban</p><p>Chooses stopping over splitting</p></div>
+<div class="prow fadein" style="--i:3"><div><p class="pn">Sui</p><p class="pl">Move</p></div><p>Over ⅔ of stake must agree</p><p>Rewards only, never stake</p><p>2025: validators froze $162M of stolen funds</p></div>
 <div class="prow cons fadein" style="--i:4"><div><p class="pn">Cardano</p><p class="pl">Plutus</p></div><p>Honest majority of stake</p><p>No, by design</p><p>2025: one bad transaction split the chain</p></div>
 <div class="prow fadein" style="--i:5"><div><p class="pn">Hyperledger Fabric</p><p class="pl">Go · permissioned</p></div><p>Known companies order transactions</p><p>No: contracts and law</p><p>Default ordering trusts every orderer</p></div>
 </div>
@@ -2088,9 +2090,9 @@ Cosmos chains (Go modules and CosmWasm contracts) run CometBFT: if a third of vo
 
 Sui (Move): stake is never slashed; misbehaving validators lose rewards under the “tallying rule”. In May 2025, after the $223M Cetus exploit, validators holding over a third of stake ignored the attacker’s transactions, freezing $162M; a 90.9% stake vote later returned it. Good outcome or censorship by collusion? Both — that’s the discussion.
 
-Cardano (Plutus, extended UTXO): Ouroboros Praos needs an honest majority of stake, and Cardano deliberately has no slashing. In November 2025 a single malformed delegation transaction hit a 2022 deserialisation bug; newer and older nodes disagreed, and the chain briefly split until patched nodes rejoined.
+Cardano (Plutus, extended UTXO): Ouroboros Praos needs an honest majority of stake, and Cardano deliberately has no slashing. In November 2025 a single malformed delegation transaction hit a 2022 deserialization bug; newer and older nodes disagreed, and the chain briefly split until patched nodes rejoined.
 
-Hyperledger Fabric (chaincode in Go or Java, permissioned): ordering used Raft, which tolerates crashes but not lying nodes; Fabric v3.0 added a Byzantine-tolerant ordering service (SmartBFT). No slashing — members are known organisations bound by contracts.
+Hyperledger Fabric (chaincode in Go or Java, permissioned): ordering used Raft, which tolerates crashes but not lying nodes; Fabric v3.0 added a Byzantine-tolerant ordering service (SmartBFT). No slashing — members are known organizations bound by contracts.
 
 Ask: which one would you build on, and which row worries you most?</aside>
 </section>
@@ -2102,7 +2104,7 @@ Ask: which one would you build on, and which row worries you most?</aside>
 </div>
 <div class="col" style="gap:12px">
 <div class="row" style="gap:24px; align-items:center"><div class="hbox or fadein" style="--i:0; width:760px"><p class="sm">New ways to knock out recent blocks</p></div><x-connector style="width:96px; height:0px; color:#5B6472; border-width:3px"></x-connector><div class="hbox bl fadein" style="--i:0; width:760px"><p class="sm">Available Attestation · USENIX Security ’25</p></div></div>
-<div class="row" style="gap:24px; align-items:center"><div class="hbox or fadein" style="--i:1; width:760px"><p class="sm">Proposers wait till the last moment to earn more · AFT ’23</p></div><x-connector style="width:96px; height:0px; color:#5B6472; border-width:3px"></x-connector><div class="hbox bl fadein" style="--i:1; width:760px"><p class="sm">Rewards that shrink with delay; two proposers per block</p></div></div>
+<div class="row" style="gap:24px; align-items:center"><div class="hbox or fadein" style="--i:1; width:760px"><p class="sm">Proposers wait till the last moment to earn more · AFT ’23</p></div><x-connector style="width:96px; height:0px; color:#5B6472; border-width:3px"></x-connector><div class="hbox bl fadein" style="--i:1; width:760px"><p class="sm">Rewards that shrink with delay; two proposers per slot</p></div></div>
 <div class="row" style="gap:24px; align-items:center"><div class="hbox or fadein" style="--i:2; width:760px"><p class="sm">Cartels shut out other validators via a noticeboard · ’26</p></div><x-connector style="width:96px; height:0px; color:#5B6472; border-width:3px"></x-connector><div class="hbox bl fadein" style="--i:2; width:760px"><p class="sm">Rewards that grow with participation — only a partial fix</p></div></div>
 <div class="row" style="gap:24px; align-items:center"><div class="hbox or fadein" style="--i:3; width:760px"><p class="sm">Semi-automated cheat-finder: 3 new attacks · NDSS ’26</p></div><x-connector style="width:96px; height:0px; color:#5B6472; border-width:3px"></x-connector><div class="hbox bl fadein" style="--i:3; width:760px"><p class="sm">Run the cheat-finder before every upgrade</p></div></div>
 <div class="row" style="gap:24px; align-items:center"><div class="hbox or fadein" style="--i:4; width:760px"><p class="sm">Faulty + selfish together break classic protocols · ’25</p></div><x-connector style="width:96px; height:0px; color:#5B6472; border-width:3px"></x-connector><div class="hbox bl fadein" style="--i:4; width:760px"><p class="sm">CoBRA: survives ⅓ faulty plus ⅓ selfish validators</p></div></div>
@@ -2127,8 +2129,8 @@ Row 7 is the open frontier: Sóoki-Tóth et al. (2025) implement trustless bribe
 <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px">
 <div class="card" style="padding:24px 28px"><p class="tag">CASE A</p><p>On FestPass’s chain, a pool with 30% of the mining power hides blocks and releases them in bursts.</p><p class="sm fragment" style="color:#79AEFF">Rational: well connected, withholding pays from ~¼ · crypto: fair tie-breaks shrink the gain · econ: don’t reward withheld blocks</p></div>
 <div class="card" style="padding:24px 28px"><p class="tag">CASE B</p><p>Two builders making 85% of blocks refuse FestPass’s ticket purchases.</p><p class="sm fragment" style="color:#79AEFF">Rational cartel: no proof, so no slash · crypto first: inclusion lists, encrypted mempool · econ: ignoring a list costs the block</p></div>
-<div class="card" style="padding:24px 28px"><p class="tag">CASE C</p><p>A third of all validators run on one cloud provider, which goes down mid-sale.</p><p class="sm fragment" style="color:#79AEFF">Nobody: a correlated fault · crypto: split each key across providers · econ: the inactivity leak drains the offline stake</p></div>
-<div class="card" style="padding:24px 28px"><p class="tag">CASE D</p><p>A rival fest bribes validators to sign a block that conflicts with a finalised one.</p><p class="sm fragment" style="color:#79AEFF">Rational, bribed · crypto: two signatures prove it, P(caught) = 1 · econ: slash more than the bribe</p></div>
+<div class="card" style="padding:24px 28px"><p class="tag">CASE C</p><p>Over a third of all validators run on one cloud provider, which goes down mid-sale.</p><p class="sm fragment" style="color:#79AEFF">Nobody: a correlated fault · crypto: split each key across providers · econ: the inactivity leak drains the offline stake</p></div>
+<div class="card" style="padding:24px 28px"><p class="tag">CASE D</p><p>A rival fest bribes validators to sign a block that conflicts with a finalized one.</p><p class="sm fragment" style="color:#79AEFF">Rational, bribed · crypto: two signatures prove it, Pr[caught] = 1 · econ: slash more than the bribe</p></div>
 </div>
 <aside>53:45–57:45. Bridge: four case studies: break FestPass, then fix it — and say who the attacker is.
 
@@ -2136,7 +2138,7 @@ Four case studies, one per card. For each: read the attack, ask the room “Byza
 
 A — selfish mining by a rational pool: a safety problem (reorgs reverse confirmed transactions). 30% is below the famous ⅓, but a well-connected miner that wins ties profits from about ¼ (Eyal & Sirer). Fixes: faster block propagation and random tie-breaking shrink the attacker’s edge; users wait for more confirmations, and reward rules shouldn’t pay withheld blocks.
 B — censorship by a builder duopoly: a liveness problem for the affected users. Fixes: inclusion lists (FOCIL) and encrypted mempools; economically, more competing builders, and blocks that ignore inclusion lists lose the fork choice and their reward.
-C — cloud outage: a liveness problem, finality stalls once a third is offline. Fixes: distributed validators spread across providers and client diversity; economically, the inactivity leak gradually drains the offline validators until finality returns.
+C — cloud outage: a liveness problem, finality stalls once more than a third is offline. Fixes: distributed validators spread across providers and client diversity; economically, the inactivity leak gradually drains the offline validators until finality returns.
 D — bribery to revert finality: a safety problem. Fixes: accountable safety (two signed conflicting votes are proof) and the correlation penalty (a third slashed together lose everything), which makes the bribe enormously expensive.
 
 Bonus: ask the room for a remaining weakness of each fix.</aside>
@@ -2146,8 +2148,8 @@ Bonus: ask the room for a remaining weakness of each fix.</aside>
 <div class="head" style="margin-bottom:56px"><p class="eyebrow">7 · WRAP-UP · TAKE HOME</p><h2>Five things FestPass taught us</h2></div>
 <div class="col" style="gap:32px">
 <div class="step rise" style="--i:0; align-items:center; gap:40px"><p class="big" style="color:#A8420A; width:56px">1</p><p class="lead">Most players are neither heroes nor villains: they’re rational.</p></div>
-<div class="step rise" style="--i:1; align-items:center; gap:40px"><p class="big" style="color:#A8420A; width:56px">2</p><p class="lead">A rational player cheats if gain &gt; P(caught) × (penalty + future rewards).</p></div>
-<div class="step rise" style="--i:2; align-items:center; gap:40px"><p class="big" style="color:#A8420A; width:56px">3</p><p class="lead">Cryptography raises P(caught), for up to ⅓ Byzantine.</p></div>
+<div class="step rise" style="--i:1; align-items:center; gap:40px"><p class="big" style="color:#A8420A; width:56px">2</p><p class="lead">A rational player cheats if gain &gt; Pr[caught] × (penalty + future rewards).</p></div>
+<div class="step rise" style="--i:2; align-items:center; gap:40px"><p class="big" style="color:#A8420A; width:56px">3</p><p class="lead">Cryptography raises Pr[caught], while fewer than ⅓ are Byzantine.</p></div>
 <div class="step rise" style="--i:3; align-items:center; gap:40px"><p class="big" style="color:#A8420A; width:56px">4</p><p class="lead">Economics raises the penalty, while stake is worth more than the prize.</p></div>
 <div class="step rise" style="--i:4; align-items:center; gap:40px"><p class="big" style="color:#A8420A; width:56px">5</p><p class="lead">Neither works alone, and speed tempts you to centralize: count independent decision-makers.</p></div>
 </div>
@@ -2193,13 +2195,13 @@ This slide is the reading list, grouped the way the talk was: start here, the pl
 
 Start here: the Princeton textbook (Narayanan, Bonneau, Felten, Miller and Goldfeder) is free online and the gentlest full introduction; ethereum.org’s page “Ethereum proof-of-stake attack and defense” covers today’s proof-of-stake material in plain language.
 
-The players: the Byzantine Generals paper is where n ≥ 3f + 1 comes from; the BAR paper introduced Byzantine, altruistic and rational players; Abraham, Dolev, Gonen and Halpern formalised coalitions of rational and Byzantine players.
+The players: the Byzantine Generals paper is where n ≥ 3f + 1 comes from; the BAR paper introduced Byzantine, altruistic and rational players; Abraham, Dolev, Gonen and Halpern formalized coalitions of rational and Byzantine players.
 
 The problem: Eyal and Sirer is the selfish-mining paper; Buterin’s blog post is the P + ε bribe; Yang, Nayak and Zhang measured builder concentration.
 
 The defences: Casper FFG (Buterin and Griffith) is the next read on finality and slashing; Durvasula and Roughgarden on restaking risk; TRAP on paying rational players to betray an attacking coalition.
 
-For current research, the security venues (IEEE S&P, USENIX Security, CCS, NDSS) and the blockchain ones (Financial Cryptography, AFT) publish most of it, and ePrint, arXiv and ethresear.ch carry it first — the frontier slide summarised the 2024–26 work.
+For current research, the security venues (IEEE S&P, USENIX Security, CCS, NDSS) and the blockchain ones (Financial Cryptography, AFT) publish most of it, and ePrint, arXiv and ethresear.ch carry it first — the frontier slide summarized the 2024–26 work.
 
 Homework: write a small selfish-mining simulator and plot the attacker’s share of rewards against its share of mining power — students will rediscover the ¼ and ⅓ thresholds.
 
