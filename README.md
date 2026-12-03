@@ -1,9 +1,5 @@
 # Security in Decentralized Systems
 
-This is a 60-minute tutorial deck for the **IIT Madras Blockchain Winter School on Decentralised Trust**. It was given on Thursday 3 December 2026, 11:00–12:00.
-
-Subhra Mazumdar, Assistant Professor, Dept of CSE, IIT Indore
-
 The talk covers Byzantine, altruistic and rational players, the scalability trilemma, and the ways a decentralized system breaks. It then compares two kinds of defence: cryptographic security, which makes cheating impossible or provable, and economic security, which makes cheating unprofitable. It finishes by asking which of the two makes sense, and when.
 
 The whole deck is a single file, `index.html`, with 46 slides. It has animations, click-by-click reveals, speaker notes and a speaker view. You don't need a build step, a framework or a server.
